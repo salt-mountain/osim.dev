@@ -1,4 +1,5 @@
 ---
+import WindowChrome from "../components/WindowChrome.astro";
 import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
 ---
@@ -9,29 +10,7 @@ import "../styles/global.css";
   noindex={true}
 >
   <div class="terminal-window">
-    <!-- Window Chrome -->
-    <div class="window-chrome">
-      <div class="window-dots">
-        <span class="window-dot window-dot--close"></span>
-        <span class="window-dot window-dot--minimize"></span>
-        <span class="window-dot window-dot--maximize"></span>
-      </div>
-      <span class="window-title">
-        <span class="prompt__user">osim</span>
-        <span class="prompt__separator">@</span>
-        <span class="prompt__host">dev</span>
-        <span class="prompt__separator">:</span>
-        <span class="prompt__path">~/404</span>
-      </span>
-      <button
-        id="theme-toggle"
-        class="theme-toggle"
-        type="button"
-        aria-label="Toggle theme"
-      >
-        light-mode
-      </button>
-    </div>
+    <WindowChrome path="~/404" />
 
     <!-- Terminal Body -->
     <div class="terminal-body">

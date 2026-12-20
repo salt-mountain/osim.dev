@@ -1,7 +1,10 @@
 ---
+import WindowChrome from "../../components/WindowChrome.astro";
+import Nav from "../../components/Nav.astro";
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Comments from "../../components/Comments.astro";
+import { escapeAttr } from "../../lib/feed-html";
 import { heroSvg } from "../../lib/post-hero";
 import "../../styles/global.css";
 
@@ -23,7 +26,7 @@ const heroInline =
   heroMarkup &&
   heroMarkup.replace(
     "<svg ",
-    `<svg aria-label="${post.data.hero!.alt.replace(/"/g, "&quot;")}" `,
+    `<svg aria-label="${escapeAttr(post.data.hero!.alt)}" `,
   );
 ---
 
@@ -40,67 +43,11 @@ const heroInline =
   }
 >
   <div class="terminal-window">
-    <!-- Window Chrome -->
-    <div class="window-chrome">
-      <div class="window-dots">
-        <span class="window-dot window-dot--close"></span>
-        <span class="window-dot window-dot--minimize"></span>
-        <span class="window-dot window-dot--maximize"></span>
-      </div>
-      <span class="window-title">
-        <span class="prompt__user">osim</span>
-        <span class="prompt__separator">@</span>
-        <span class="prompt__host">dev</span>
-        <span class="prompt__separator">:</span>
-        <span class="prompt__path">~/blog</span>
-      </span>
-      <button
-        id="theme-toggle"
-        class="theme-toggle"
-        type="button"
-        aria-label="Toggle theme"
-      >
-        light-mode
-      </button>
-    </div>
+    <WindowChrome path="~/blog" />
 
     <!-- Terminal Body -->
     <div class="terminal-body">
-      <!-- Navigation -->
-      <nav class="nav" aria-label="Primary">
-        <div class="nav__prompt">
-          <div class="powerline">
-            <span class="powerline__seg powerline__seg--user">osim@dev</span>
-            <span class="powerline__seg powerline__seg--path">~</span>
-            <span class="powerline__seg powerline__seg--cmd">ls ./</span>
-          </div>
-        </div>
-        <ul class="nav__links">
-          <li class="nav__link">
-            <a href="/">home</a>
-          </li>
-          <li class="nav__link">
-            <a href="/#about">about</a>
-          </li>
-          <li class="nav__link">
-            <a href="/#experience">experience</a>
-          </li>
-          <li class="nav__link">
-            <a href="/#tech">tech</a>
-          </li>
-          <li class="nav__link nav__link--active">
-            <a href="/blog">blog</a>
-          </li>
-          <li class="nav__link">
-            <a href="/#contact">contact</a>
-          </li>
-          <li class="nav__link nav__link--resume">
-            <a href="/resume.pdf" download>
-              resume.pdf
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <Nav page="blog" />
 
       <!-- Post Header -->
       <section class="hero">
