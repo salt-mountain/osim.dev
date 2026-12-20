@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { OUT_DIR, renderAll } from "../diagrams/generate";
 import { diagramPng } from "../src/lib/diagram-png";
+import { renderCard } from "../src/lib/og-card";
 
 describe("diagramPng", () => {
   test("draws diagram text with the Caveat font", () => {
@@ -12,6 +13,20 @@ describe("diagramPng", () => {
     const blank = Buffer.from(diagramPng(svg(""), 200));
     const drawn = Buffer.from(diagramPng(svg("caught up"), 200));
     expect(drawn.equals(blank)).toBe(false);
+  });
+});
+
+describe("renderCard", () => {
+  test("keeps the footer on cards with a tall picture", async () => {
+    const tall = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470"><rect width="960" height="470"/></svg>`;
+    const card = { command: "cat x.md", path: "~/blog", title: "T" };
+    const withDate = await renderCard({
+      ...card,
+      picture: tall,
+      footer: "2026-01-01",
+    });
+    const without = await renderCard({ ...card, picture: tall });
+    expect(Buffer.from(withDate).equals(Buffer.from(without))).toBe(false);
   });
 });
 

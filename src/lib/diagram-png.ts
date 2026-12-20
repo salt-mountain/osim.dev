@@ -9,11 +9,20 @@ const font = (weight: 400 | 700) => {
   return file;
 };
 
-const M = {
+/** Catppuccin Mocha, matching the dark theme. */
+export const MOCHA = {
+  crust: "#11111b",
+  mantle: "#181825",
   base: "#1e1e2e",
-  text: "#cdd6f4",
+  surface0: "#313244",
+  surface1: "#45475a",
   overlay0: "#6c7086",
+  subtext0: "#a6adc8",
+  text: "#cdd6f4",
+  green: "#a6e3a1",
   teal: "#94e2d5",
+  sky: "#89dceb",
+  yellow: "#f9e2af",
   peach: "#fab387",
   red: "#f38ba8",
   blue: "#89b4fa",
@@ -36,23 +45,23 @@ function mix(a: string, b: string, p: number): string {
 // Mirrors the .d-* rules in global.css, Mocha.
 const STYLE = `
 text { font-family: Caveat; }
-.d-ink { color: ${M.text}; }
-.d-muted { color: ${M.overlay0}; }
-.d-net { color: ${M.teal}; }
-.d-host { color: ${M.peach}; }
-.d-block { color: ${M.red}; }
-.d-link { color: ${M.blue}; }
-.d-fill-net { color: ${mix(M.teal, M.base, 0.16)}; }
-.d-fill-host { color: ${mix(M.peach, M.base, 0.14)}; }
-.d-fill-block { color: ${mix(M.red, M.base, 0.14)}; }
-.d-badge { fill: ${M.base}; }
-.d-t1 { fill: ${M.text}; font-size: 23px; font-weight: 700; }
-.d-t2 { fill: ${M.text}; font-size: 18px; font-weight: 700; }
-.d-t3 { fill: ${M.text}; font-size: 20px; font-weight: 700; }
-.d-lbl { fill: ${mix(M.text, M.base, 0.8)}; font-size: 19px; font-weight: 700; }
-.d-lbl-net { fill: ${M.teal}; font-size: 19px; font-weight: 700; }
-.d-lbl-block { fill: ${M.red}; font-size: 19px; font-weight: 700; }
-.d-grp { fill: ${M.peach}; font-size: 20px; font-weight: 700; }
+.d-ink { color: ${MOCHA.text}; }
+.d-muted { color: ${MOCHA.overlay0}; }
+.d-net { color: ${MOCHA.teal}; }
+.d-host { color: ${MOCHA.peach}; }
+.d-block { color: ${MOCHA.red}; }
+.d-link { color: ${MOCHA.blue}; }
+.d-fill-net { color: ${mix(MOCHA.teal, MOCHA.base, 0.16)}; }
+.d-fill-host { color: ${mix(MOCHA.peach, MOCHA.base, 0.14)}; }
+.d-fill-block { color: ${mix(MOCHA.red, MOCHA.base, 0.14)}; }
+.d-badge { fill: ${MOCHA.base}; }
+.d-t1 { fill: ${MOCHA.text}; font-size: 23px; font-weight: 700; }
+.d-t2 { fill: ${MOCHA.text}; font-size: 18px; font-weight: 700; }
+.d-t3 { fill: ${MOCHA.text}; font-size: 20px; font-weight: 700; }
+.d-lbl { fill: ${mix(MOCHA.text, MOCHA.base, 0.8)}; font-size: 19px; font-weight: 700; }
+.d-lbl-net { fill: ${MOCHA.teal}; font-size: 19px; font-weight: 700; }
+.d-lbl-block { fill: ${MOCHA.red}; font-size: 19px; font-weight: 700; }
+.d-grp { fill: ${MOCHA.peach}; font-size: 20px; font-weight: 700; }
 `;
 
 /** A diagram SVG drawn as a Mocha PNG. */
@@ -65,7 +74,7 @@ export function diagramPng(
   return new Resvg(themed, {
     fitTo: { mode: "width", value: width },
     // Light Mocha ink vanishes on white.
-    background: opaque ? M.base : undefined,
+    background: opaque ? MOCHA.base : undefined,
     font: {
       fontFiles: [font(400), font(700)],
       loadSystemFonts: false,
