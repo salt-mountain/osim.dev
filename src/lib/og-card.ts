@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
-import { diagramPng } from "./diagram-png";
+import { MOCHA, diagramPng } from "./diagram-png";
 import { CARD_HEIGHT, CARD_WIDTH } from "./og-size";
 
 export interface Card {
@@ -16,24 +16,10 @@ export interface Card {
 }
 
 const PICTURE_WIDTH = 920;
+// Room left under the title on the card.
+const PICTURE_MAX_HEIGHT = 250;
 
-// Catppuccin Mocha, matching the dark theme.
-const C = {
-  crust: "#11111b",
-  mantle: "#181825",
-  base: "#1e1e2e",
-  surface0: "#313244",
-  surface1: "#45475a",
-  overlay0: "#6c7086",
-  subtext0: "#a6adc8",
-  text: "#cdd6f4",
-  green: "#a6e3a1",
-  greenBg: "#2a3e2e",
-  sky: "#89dceb",
-  yellow: "#f9e2af",
-  red: "#f38ba8",
-  blue: "#89b4fa",
-};
+const C = { ...MOCHA, greenBg: "#2a3e2e" };
 
 interface Node {
   type: string;
@@ -63,12 +49,13 @@ function picture(svg: string): Picture {
     .match(/viewBox="([^"]+)"/)![1]
     .split(/\s+/)
     .map(Number);
-  const height = Math.round((PICTURE_WIDTH * h) / w);
-  const png = Buffer.from(diagramPng(svg, PICTURE_WIDTH * 2));
+  const scale = Math.min(PICTURE_WIDTH / w, PICTURE_MAX_HEIGHT / h);
+  const width = Math.round(w * scale);
+  const png = Buffer.from(diagramPng(svg, width * 2));
   return {
     src: `data:image/png;base64,${png.toString("base64")}`,
-    width: PICTURE_WIDTH,
-    height,
+    width,
+    height: Math.round(h * scale),
   };
 }
 

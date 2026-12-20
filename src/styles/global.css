@@ -36,7 +36,6 @@
   --prompt-user: #a6e3a1;
   --prompt-host: #a6e3a1;
   --prompt-path: #89dceb;
-  --prompt-symbol: #cdd6f4;
   --highlight: #f9e2af;
   --error: #f38ba8;
   --success: #a6e3a1;
@@ -80,7 +79,6 @@
   --prompt-user: #40a02b;
   --prompt-host: #40a02b;
   --prompt-path: #04a5e5;
-  --prompt-symbol: #4c4f69;
   --highlight: #df8e1d;
   --error: #d20f39;
   --success: #40a02b;
@@ -411,9 +409,6 @@ a:hover {
 .prompt__path {
   color: var(--prompt-path);
 }
-.prompt__symbol {
-  color: var(--prompt-symbol);
-}
 
 .section__output {
   padding-left: 0.25rem;
@@ -499,15 +494,6 @@ a:hover {
   }
 }
 
-.pi__prompt {
-  font-size: 0.85rem;
-  margin-bottom: 0.75rem;
-}
-
-.pi__cmd {
-  color: var(--highlight);
-}
-
 .pi__processes {
   font-family: inherit;
   font-size: 0.75rem;
@@ -565,13 +551,6 @@ a:hover {
   margin-bottom: 1.25rem;
   font-weight: 400;
   text-align: center;
-}
-
-.hero__bio {
-  font-size: 0.9rem;
-  color: var(--text-primary);
-  line-height: 1.8;
-  max-width: 640px;
 }
 
 .hero__quote {
@@ -643,11 +622,16 @@ a:hover {
 /* --- Experience Toggle --- */
 .experience-toggle {
   display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
   align-items: center;
   gap: 0.4rem;
   margin-top: 1rem;
   font-size: 0.85rem;
-  text-decoration: none;
   transition: color 0.15s ease;
 }
 
@@ -903,13 +887,6 @@ a:hover {
   color: var(--link-hover);
 }
 
-.blog-entry__stub {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  font-style: italic;
-  padding: 0.25rem 0;
-}
-
 /* --- Blog Post Pages --- */
 .post__meta {
   display: flex;
@@ -921,10 +898,6 @@ a:hover {
 
 .post__date {
   font-variant-numeric: tabular-nums;
-}
-
-.post__reading-time {
-  font-style: italic;
 }
 
 .post__title {
@@ -1134,39 +1107,6 @@ a:hover {
   font-weight: 700;
 }
 
-.code-block {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1.25rem;
-  font-size: 0.82rem;
-  line-height: 1.6;
-  overflow-x: auto;
-  white-space: pre;
-}
-
-.code__comment {
-  color: var(--text-secondary);
-  font-style: italic;
-}
-
-.code__key {
-  color: var(--prompt-path);
-  font-weight: 600;
-}
-
-.post__end {
-  margin-top: 2.5rem;
-  text-align: center;
-}
-
-.post__end-marker {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  letter-spacing: 0.1em;
-}
-
 .post__back {
   display: flex;
   align-items: baseline;
@@ -1298,6 +1238,7 @@ a:hover {
 
 /* --- Vinyl --- */
 .vinyl {
+  display: block;
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -1316,7 +1257,6 @@ a:hover {
   flex-shrink: 0;
   animation: spin 3s linear infinite;
   border: 2px solid var(--accent-light);
-  cursor: pointer;
   padding: 0;
   outline: none;
   box-shadow: 0 0 8px rgba(203, 166, 247, 0.15);
@@ -1325,10 +1265,18 @@ a:hover {
 
 .vinyl-wrapper {
   position: relative;
+  display: block;
   width: 42px;
   height: 42px;
   flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
+}
+
+.vinyl-wrapper:disabled {
+  cursor: default;
 }
 
 .vinyl-needle {
@@ -1514,11 +1462,6 @@ span.now-playing__artist {
 
   .nav__links {
     gap: 0.25rem 1rem;
-  }
-
-  .social-links {
-    flex-direction: column;
-    gap: 0.5rem;
   }
 }
 

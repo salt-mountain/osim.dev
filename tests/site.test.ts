@@ -246,6 +246,11 @@ describe("build output", () => {
     }
   });
 
+  test("serves the resume built from resume/", () => {
+    const built = readFileSync(join(ROOT, "resume/resume.pdf"));
+    expect(readFileSync(join(DIST, "resume.pdf")).equals(built)).toBe(true);
+  });
+
   test("every linked PDF is a real PDF", () => {
     const pdfs = new Set(
       allPages.flatMap(([, page]) =>
@@ -317,6 +322,12 @@ describe.each(allPages)("page %s", (path, page) => {
     expect(unsafe).toEqual([]);
   });
 
+  test("shows the build year in the footer", () => {
+    const html = readFileSync(distFileFor(new URL(path, SITE).href)!, "utf8");
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+    expect(footer).toContain(`&copy; ${new Date().getFullYear()} osim.dev`);
+  });
+
   test("applies the saved theme before the body renders", () => {
     const html = readFileSync(distFileFor(new URL(path, SITE).href)!, "utf8");
     const head = html.match(/<head>[\s\S]*?<\/head>/)?.[0] ?? "";
@@ -365,6 +376,23 @@ describe("home page", () => {
     const html = readFileSync(join(DIST, "index.html"), "utf8");
     const nav = html.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? "";
     expect(nav).toMatch(/<a href="\/blog"[^>]*>\s*blog\s*<\/a>/);
+  });
+
+  test("the jobs toggle is a button, and shows every job without JS", () => {
+    const html = readFileSync(join(DIST, "index.html"), "utf8");
+    expect(html).toMatch(/<button[^>]*id="experience-toggle"/);
+    const noscript = html.match(/<noscript>[\s\S]*?<\/noscript>/)?.[0] ?? "";
+    expect(noscript).toMatch(
+      /\.experience-more\[hidden\]\s*\{\s*display:\s*block/,
+    );
+  });
+
+  test("the vinyl is a button, off until a preview exists", () => {
+    const html = readFileSync(join(DIST, "index.html"), "utf8");
+    expect(html).toMatch(/<button[^>]*id="np-vinyl"[^>]*disabled/);
+    expect(home.inlineScripts).toContain(
+      "vinylWrapper.disabled = !data.preview_url",
+    );
   });
 
   test("has contact links and an email address the script can decode", () => {

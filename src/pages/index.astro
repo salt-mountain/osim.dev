@@ -326,15 +326,26 @@ Y8,        88  8b       d8  88          ,adPPPPP88  88       88     Y8,        ,
             </div>
           </div>
 
-          <a
-            href="#"
+          <button
+            type="button"
             id="experience-toggle"
             class="experience-toggle"
+            aria-controls="experience-more"
             aria-expanded="false"
           >
             <span class="experience-toggle__text">-- MORE --</span>
             <span class="cursor" aria-hidden="true"></span>
-          </a>
+          </button>
+          <noscript>
+            <style is:inline>
+              .experience-more[hidden] {
+                display: block;
+              }
+              .experience-toggle {
+                display: none;
+              }
+            </style>
+          </noscript>
         </div>
       </section>
 
@@ -699,16 +710,16 @@ Y8,        88  8b       d8  88          ,adPPPPP88  88       88     Y8,        ,
 
             <!-- Track state (now playing / recently played) -->
             <div class="now-playing__track" id="np-track" hidden>
-              <div
+              <button
+                type="button"
                 class="vinyl-wrapper"
                 id="np-vinyl"
-                role="button"
-                tabindex="0"
                 aria-label="Play preview"
+                disabled
               >
-                <div class="vinyl"></div>
-                <div class="vinyl-needle" aria-hidden="true"></div>
-              </div>
+                <span class="vinyl"></span>
+                <span class="vinyl-needle" aria-hidden="true"></span>
+              </button>
               <div class="now-playing__info">
                 <span class="now-playing__label" id="np-label">
                   Now Playing
@@ -756,7 +767,7 @@ Y8,        88  8b       d8  88          ,adPPPPP88  88       88     Y8,        ,
             <span class="powerline__seg powerline__seg--cmd">exit</span>
           </div>
         </div>
-        <p>&copy; 2026 osim.dev</p>
+        <p>&copy; {new Date().getFullYear()} osim.dev</p>
       </footer>
     </div>
   </div>
@@ -767,8 +778,7 @@ Y8,        88  8b       d8  88          ,adPPPPP88  88       88     Y8,        ,
       var more = document.getElementById("experience-more");
       if (!toggle || !more) return;
 
-      toggle.addEventListener("click", function (e) {
-        e.preventDefault();
+      toggle.addEventListener("click", function () {
         var expanded = toggle.getAttribute("aria-expanded") === "true";
         if (expanded) {
           more.hidden = true;
@@ -905,9 +915,10 @@ Y8,        88  8b       d8  88          ,adPPPPP88  88       88     Y8,        ,
           }
         }
 
-        // Store preview URL
-        if (vinylWrapper)
+        if (vinylWrapper) {
           vinylWrapper.dataset.previewUrl = data.preview_url || "";
+          vinylWrapper.disabled = !data.preview_url;
+        }
       }
 
       // Preview play/pause
