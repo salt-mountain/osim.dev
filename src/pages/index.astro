@@ -1,68 +1,17 @@
 ---
+import WindowChrome from "../components/WindowChrome.astro";
+import Nav from "../components/Nav.astro";
 import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
 ---
 
 <Layout>
   <div class="terminal-window">
-    <!-- Window Chrome -->
-    <div class="window-chrome">
-      <div class="window-dots">
-        <span class="window-dot window-dot--close"></span>
-        <span class="window-dot window-dot--minimize"></span>
-        <span class="window-dot window-dot--maximize"></span>
-      </div>
-      <span class="window-title">
-        <span class="prompt__user">osim</span>
-        <span class="prompt__separator">@</span>
-        <span class="prompt__host">dev</span>
-        <span class="prompt__separator">:</span>
-        <span class="prompt__path">~/portfolio</span>
-      </span>
-      <button
-        id="theme-toggle"
-        class="theme-toggle"
-        type="button"
-        aria-label="Toggle theme"
-      >
-        light-mode
-      </button>
-    </div>
+    <WindowChrome path="~/portfolio" />
 
     <!-- Terminal Body -->
     <div class="terminal-body">
-      <!-- Navigation -->
-      <nav class="nav" aria-label="Primary">
-        <div class="nav__prompt">
-          <div class="powerline">
-            <span class="powerline__seg powerline__seg--user">osim@dev</span>
-            <span class="powerline__seg powerline__seg--path">~</span>
-            <span class="powerline__seg powerline__seg--cmd">ls ./</span>
-          </div>
-        </div>
-        <ul class="nav__links">
-          <li class="nav__link">
-            <a href="#about">about</a>
-          </li>
-          <li class="nav__link">
-            <a href="#experience">experience</a>
-          </li>
-          <li class="nav__link">
-            <a href="#tech">tech</a>
-          </li>
-          <li class="nav__link">
-            <a href="/blog">blog</a>
-          </li>
-          <li class="nav__link">
-            <a href="#contact">contact</a>
-          </li>
-          <li class="nav__link nav__link--resume">
-            <a href="/resume.pdf" download>
-              resume.pdf
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <Nav page="home" />
 
       <!-- Hero / Bio -->
       <section class="hero" id="hero">
@@ -811,4 +760,204 @@ Y8,        88  8b       d8  88          ,adPPPPP88  88       88     Y8,        ,
       </footer>
     </div>
   </div>
+  <script is:inline>
+    // Experience "more" toggle
+    document.addEventListener("DOMContentLoaded", function () {
+      var toggle = document.getElementById("experience-toggle");
+      var more = document.getElementById("experience-more");
+      if (!toggle || !more) return;
+
+      toggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        var expanded = toggle.getAttribute("aria-expanded") === "true";
+        if (expanded) {
+          more.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.querySelector(".experience-toggle__text").textContent =
+            "-- MORE --";
+        } else {
+          more.hidden = false;
+          toggle.setAttribute("aria-expanded", "true");
+          toggle.querySelector(".experience-toggle__text").textContent =
+            "-- END --";
+        }
+      });
+    });
+
+    // Assemble email (anti-scraper: base64 encoded)
+    (function () {
+      var el = document.getElementById("contact-email");
+      if (!el) return;
+      el.textContent = atob("Z29yYW4ub3NpbUBnbWFpbC5jb20=");
+    })();
+
+    // Spinner animation
+    (function () {
+      var frames = ["|", "/", "-", "\\"];
+      var i = 0;
+      var el = document.querySelector(".spinner");
+      if (!el) return;
+      setInterval(function () {
+        i = (i + 1) % frames.length;
+        el.textContent = frames[i];
+      }, 350);
+    })();
+
+    // Job status: RUNNING (5s) → fade through compile lines → RUNNING → repeat
+    (function () {
+      var el = document.getElementById("job-running-text");
+      if (!el) return;
+
+      var compileLines = [
+        "compiling platform.rs...",
+        "linking infrastructure.o",
+        "building k8s-operator v3.2.1",
+        "optimizing deploy pipeline",
+        "resolving dependencies...",
+        "packaging observability stack",
+        "compiling terraform modules",
+        "linking ci-cd.pipeline.o",
+        "building service-mesh v2.0",
+        "optimizing resource allocator",
+      ];
+
+      var lineIndex = 0;
+
+      function showRunning() {
+        el.classList.add("job__running-text--fade");
+        setTimeout(function () {
+          el.textContent = "RUNNING";
+          el.className = "job__running-text job__running-text--blink";
+        }, 300);
+        setTimeout(showCompileLines, 5000);
+      }
+
+      function showCompileLines() {
+        var count = 0;
+        function nextLine() {
+          el.classList.add("job__running-text--fade");
+          setTimeout(function () {
+            el.textContent = compileLines[lineIndex % compileLines.length];
+            el.className = "job__running-text job__running-text--compile";
+            lineIndex++;
+            count++;
+            if (count < 4) {
+              setTimeout(nextLine, 1200);
+            } else {
+              setTimeout(showRunning, 1200);
+            }
+          }, 300);
+        }
+        nextLine();
+      }
+
+      // Kick off
+      el.className = "job__running-text job__running-text--blink";
+      setTimeout(showCompileLines, 5000);
+    })();
+
+    // Now Playing widget
+    (function () {
+      var widget = document.getElementById("now-playing-widget");
+      var loading = document.getElementById("np-loading");
+      var track = document.getElementById("np-track");
+      var offline = document.getElementById("np-offline");
+      var vinylWrapper = document.getElementById("np-vinyl");
+      var vinylDisc = vinylWrapper
+        ? vinylWrapper.querySelector(".vinyl")
+        : null;
+      var labelEl = document.getElementById("np-label");
+      var songEl = document.getElementById("np-song");
+      var artistEl = document.getElementById("np-artist");
+
+      if (!widget) return;
+
+      // Preview audio
+      var audio = null;
+      var isPreviewPlaying = false;
+
+      function showState(state) {
+        widget.setAttribute("data-state", state);
+        loading.hidden = state !== "loading";
+        track.hidden = state !== "playing" && state !== "recent";
+        offline.hidden = state !== "offline";
+      }
+
+      function updateTrack(data) {
+        var isLive = data.is_playing;
+        showState(isLive ? "playing" : "recent");
+
+        labelEl.textContent = isLive ? "Now Playing" : "Recently Played";
+        labelEl.className =
+          "now-playing__label" + (isLive ? " now-playing__label--live" : "");
+
+        songEl.textContent = data.track;
+        songEl.href = data.track_url || "#";
+
+        artistEl.textContent = data.artist;
+        artistEl.href = data.artist_url || "#";
+
+        if (vinylDisc) {
+          if (isLive) {
+            vinylDisc.classList.remove("vinyl--paused");
+          } else {
+            vinylDisc.classList.add("vinyl--paused");
+          }
+        }
+
+        // Store preview URL
+        if (vinylWrapper)
+          vinylWrapper.dataset.previewUrl = data.preview_url || "";
+      }
+
+      // Preview play/pause
+      if (vinylWrapper) {
+        vinylWrapper.addEventListener("click", function () {
+          var previewUrl = vinylWrapper.dataset.previewUrl;
+          if (!previewUrl) return;
+
+          if (isPreviewPlaying) {
+            audio.pause();
+            audio = null;
+            isPreviewPlaying = false;
+            if (vinylDisc) vinylDisc.style.animationDuration = "3s";
+          } else {
+            audio = new Audio(previewUrl);
+            audio.volume = 0.5;
+            audio.play().catch(function () {
+              isPreviewPlaying = false;
+              audio = null;
+              if (vinylDisc) vinylDisc.style.animationDuration = "3s";
+            });
+            isPreviewPlaying = true;
+            if (vinylDisc) vinylDisc.style.animationDuration = "1.5s";
+
+            audio.addEventListener("ended", function () {
+              isPreviewPlaying = false;
+              if (vinylDisc) vinylDisc.style.animationDuration = "3s";
+              audio = null;
+            });
+          }
+        });
+      }
+
+      // Fetch from Worker API
+      var API_URL = "https://osim-now-playing.goran-osim.workers.dev";
+
+      fetch(API_URL)
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.track) {
+            updateTrack(data);
+          } else {
+            showState("offline");
+          }
+        })
+        .catch(function () {
+          showState("offline");
+        });
+    })();
+  </script>
 </Layout>

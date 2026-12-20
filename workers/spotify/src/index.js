@@ -15,6 +15,7 @@ async function getAccessToken(env) {
       client_secret: env.SPOTIFY_CLIENT_SECRET,
     }),
   });
+  if (!response.ok) throw new Error(`Token refresh failed: ${response.status}`);
   const data = await response.json();
   return data.access_token;
 }

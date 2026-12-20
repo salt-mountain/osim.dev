@@ -317,6 +317,12 @@ describe.each(allPages)("page %s", (path, page) => {
     expect(unsafe).toEqual([]);
   });
 
+  test("applies the saved theme before the body renders", () => {
+    const html = readFileSync(distFileFor(new URL(path, SITE).href)!, "utf8");
+    const head = html.match(/<head>[\s\S]*?<\/head>/)?.[0] ?? "";
+    expect(head).toContain('localStorage.getItem("theme")');
+  });
+
   test("loads compiled CSS with the self-hosted fonts", () => {
     expect(page.stylesheets.length).toBeGreaterThan(0);
     const css = page.stylesheets
@@ -441,6 +447,12 @@ describe("security headers", () => {
 describe.each(["/blog/", ...postSlugs.map((slug) => `/blog/${slug}/`)])(
   "blog page %s",
   (path) => {
+    test("doesn't load the home page's scripts", () => {
+      const html = readFileSync(join(DIST, path, "index.html"), "utf8");
+      expect(html).not.toContain("workers.dev");
+      expect(html).not.toContain("atob(");
+    });
+
     test("its footer's cd ~ links home", () => {
       const html = readFileSync(join(DIST, path, "index.html"), "utf8");
       const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";

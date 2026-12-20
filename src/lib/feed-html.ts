@@ -21,7 +21,7 @@ const SVG_SRC = /^\.\.?\/[^)\s]+\.svg$/;
 // Same shape inline-diagrams.ts inlines.
 const BODY_SVG = /^!\[([^\]]*)\]\((\.\.?\/[^)\s]+\.svg)\)\s*$/gm;
 
-function escapeAttr(text: string): string {
+export function escapeAttr(text: string): string {
   return text
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;")

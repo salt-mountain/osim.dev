@@ -1,23 +1,9 @@
 #!/bin/bash
 # One-time script to get a Spotify refresh token
-# Reads credentials from .env file in the repo root
+# Reads SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET from the environment
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-ENV_FILE="$SCRIPT_DIR/../.env"
-
-if [ ! -f "$ENV_FILE" ]; then
-  echo "Error: .env file not found at $ENV_FILE"
-  echo "Create one with SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET"
-  exit 1
-fi
-
-CLIENT_ID=$(grep SPOTIFY_CLIENT_ID "$ENV_FILE" | cut -d'=' -f2)
-CLIENT_SECRET=$(grep SPOTIFY_CLIENT_SECRET "$ENV_FILE" | cut -d'=' -f2)
-
-if [ -z "$CLIENT_ID" ] || [ -z "$CLIENT_SECRET" ]; then
-  echo "Error: SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET must be set in .env"
-  exit 1
-fi
+CLIENT_ID="${SPOTIFY_CLIENT_ID:?Set SPOTIFY_CLIENT_ID first}"
+CLIENT_SECRET="${SPOTIFY_CLIENT_SECRET:?Set SPOTIFY_CLIENT_SECRET first}"
 
 REDIRECT_URI="https://open.spotify.com/collection"
 SCOPES="user-read-currently-playing user-read-recently-played"
@@ -60,5 +46,5 @@ echo "Success! Your refresh token:"
 echo ""
 echo "   $REFRESH_TOKEN"
 echo ""
-echo "Add this to your .env file as SPOTIFY_REFRESH_TOKEN"
+echo "Store it with: wrangler secret put SPOTIFY_REFRESH_TOKEN"
 echo ""

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
+import { escapeAttr } from "./feed-html";
 
 interface ImageNode {
   type: string;
@@ -14,13 +15,6 @@ interface ParagraphNode {
 
 interface VisitContext {
   fileURL: URL | undefined;
-}
-
-function escapeAttr(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;");
 }
 
 // Inline SVG follows the theme and fonts.

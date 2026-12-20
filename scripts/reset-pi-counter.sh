@@ -23,10 +23,7 @@ if [ "$CONFIRM" != "y" ] && [ "$CONFIRM" != "Y" ]; then
   exit 0
 fi
 
-echo ""
-echo "Deleting old namespace..."
-wrangler kv namespace delete --namespace-id="$OLD_ID"
-
+# Delete last so failures keep counting.
 echo ""
 echo "Creating new namespace..."
 OUTPUT=$(wrangler kv namespace create PI_VISITORS 2>&1)
@@ -51,7 +48,11 @@ echo "Updated $TOML"
 
 echo ""
 echo "Redeploying worker..."
-cd "$WORKER_DIR" && wrangler deploy
+(cd "$WORKER_DIR" && wrangler deploy)
+
+echo ""
+echo "Deleting old namespace..."
+wrangler kv namespace delete --namespace-id="$OLD_ID"
 
 echo ""
 echo "Done! Counter has been reset to 0."

@@ -1,6 +1,8 @@
-async function hashIP(ip) {
+// Unsalted IPv4 hashes can be brute-forced.
+async function hashIP(ip, salt) {
+  if (!salt) throw new Error("IP_SALT is not set");
   const encoder = new TextEncoder();
-  const data = encoder.encode(ip);
+  const data = encoder.encode(salt + ip);
   const hash = await crypto.subtle.digest("SHA-256", data);
   const bytes = new Uint8Array(hash);
   return Array.from(bytes)
@@ -56,10 +58,11 @@ export default {
         const isBot = looksLikeBot(userAgent);
 
         const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-        const visitorHash = await hashIP(ip);
+        const visitorHash = await hashIP(ip, env.IP_SALT);
         const seen = await env.PI_VISITORS.get(`visitor:${visitorHash}`);
 
         if (!seen && !isBot) {
+          // shortcut: races may drop visits at scale
           count++;
           await env.PI_VISITORS.put("count", count.toString());
           await env.PI_VISITORS.put(`visitor:${visitorHash}`, "1", {

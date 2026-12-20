@@ -45,7 +45,8 @@ function request(
 
 describe("pi-counter Worker", () => {
   let kv: FakeKV;
-  const call = (req: Request) => piCounter.fetch(req, { PI_VISITORS: kv });
+  const call = (req: Request, salt: string | undefined = "test-salt") =>
+    piCounter.fetch(req, { PI_VISITORS: kv, IP_SALT: salt });
   const count = async (res: Response) => ((await res.json()) as any).count;
 
   beforeEach(() => {
@@ -86,6 +87,22 @@ describe("pi-counter Worker", () => {
     expect(keys[0]).toMatch(/^visitor:[0-9a-f]{64}$/);
     expect(keys[0]).not.toContain("203.0.113.1");
     expect(kv.ttls.get(keys[0])).toBe(30 * 24 * 60 * 60);
+  });
+
+  test("salts the IP hash", async () => {
+    await call(request("POST"), "salt-a");
+    await call(request("POST"), "salt-b");
+    const keys = [...kv.values.keys()].filter((key) =>
+      key.startsWith("visitor:"),
+    );
+    expect(keys).toHaveLength(2);
+  });
+
+  test("POST without IP_SALT fails and stores nothing", async () => {
+    const res = await call(request("POST"), "");
+    expect(res.status).toBe(500);
+    expect(kv.values.get("count")).toBe("41");
+    expect([...kv.values.keys()]).toEqual(["count"]);
   });
 
   test.each([
@@ -268,6 +285,15 @@ describe("spotify Worker", () => {
     const res = await call(request("GET"));
     expect(res.status).toBe(500);
     expect(await res.json()).toEqual({ error: "Failed to fetch track" });
+  });
+
+  test("returns a 500 error when the token refresh is refused", async () => {
+    mockSpotify({
+      [TOKEN]: () => Response.json({ error: "invalid_grant" }, { status: 400 }),
+    });
+    const res = await call(request("GET"));
+    expect(res.status).toBe(500);
+    expect(calls.map((c) => c.url)).toEqual([TOKEN]);
   });
 
   test("answers CORS preflight for the calling origin", async () => {

@@ -1,0 +1,45 @@
+---
+interface Props {
+  page: "home" | "blog";
+}
+
+const { page } = Astro.props;
+const home = page === "home" ? "" : "/";
+---
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav__prompt">
+    <div class="powerline">
+      <span class="powerline__seg powerline__seg--user">osim@dev</span>
+      <span class="powerline__seg powerline__seg--path">~</span>
+      <span class="powerline__seg powerline__seg--cmd">ls ./</span>
+    </div>
+  </div>
+  <ul class="nav__links">
+    {page !== "home" && (
+      <li class="nav__link">
+        <a href="/">home</a>
+      </li>
+    )}
+    <li class="nav__link">
+      <a href={`${home}#about`}>about</a>
+    </li>
+    <li class="nav__link">
+      <a href={`${home}#experience`}>experience</a>
+    </li>
+    <li class="nav__link">
+      <a href={`${home}#tech`}>tech</a>
+    </li>
+    <li class:list={["nav__link", { "nav__link--active": page === "blog" }]}>
+      <a href="/blog">blog</a>
+    </li>
+    <li class="nav__link">
+      <a href={`${home}#contact`}>contact</a>
+    </li>
+    <li class="nav__link nav__link--resume">
+      <a href="/resume.pdf" download>
+        resume.pdf
+      </a>
+    </li>
+  </ul>
+</nav>
