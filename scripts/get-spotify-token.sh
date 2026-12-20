@@ -5,7 +5,7 @@
 CLIENT_ID="${SPOTIFY_CLIENT_ID:?Set SPOTIFY_CLIENT_ID first}"
 CLIENT_SECRET="${SPOTIFY_CLIENT_SECRET:?Set SPOTIFY_CLIENT_SECRET first}"
 
-REDIRECT_URI="https://open.spotify.com/collection"
+REDIRECT_URI="http://127.0.0.1:8888/callback"
 SCOPES="user-read-currently-playing user-read-recently-played"
 ENCODED_SCOPES=$(echo "$SCOPES" | sed 's/ /%20/g')
 
@@ -17,7 +17,7 @@ echo ""
 echo "   $AUTH_URL"
 echo ""
 echo "2. Log in and authorize the app"
-echo "3. Copy the 'code' parameter from the redirect URL"
+echo "3. The page won't load; copy 'code' from its URL"
 echo ""
 read -p "   Code: " AUTH_CODE
 
