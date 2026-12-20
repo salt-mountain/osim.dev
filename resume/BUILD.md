@@ -21,7 +21,7 @@ typst compile resume/resume.typ resume/resume.pdf
 Copy the generated PDF to the public directory so it's served at `osim.dev/resume.pdf`:
 
 ```bash
-cp resume/resume.pdf public/Goran_Osim_Resume.pdf
+cp resume/resume.pdf public/resume.pdf
 ```
 
 ## Edit
