@@ -342,6 +342,7 @@ describe.each(allPages)("page %s", (path, page) => {
       .join("\n");
     // An @import left in the output means the fontsource packages weren't bundled.
     expect(css).not.toMatch(/@import\b/);
+    expect(css).toMatch(/\.post__body pre code\{[^}]*padding:0[;}]/);
     for (const selector of [".terminal-window", ".powerline", ".footer"]) {
       expect(css, selector).toContain(selector);
     }
@@ -564,6 +565,19 @@ describe.each(postSlugs)("blog post %s", (slug) => {
       /<video [^>]*><\/video>\s*<img src="[^"]+" alt="[^"]{10,}"/,
     );
     expect(existsSync(join(ROOT, "public", video))).toBe(true);
+  });
+
+  test("opens other sites in a new tab, and this one in place", () => {
+    const body = html.match(
+      /<article class="post__body">[\s\S]*?<\/article>/,
+    )![0];
+    const links = [...body.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
+    for (const [, href, attrs] of links) {
+      const external =
+        /^https?:\/\//.test(href) && new URL(href).host !== SITE.host;
+      expect(attrs.includes('target="_blank"'), href).toBe(external);
+      if (external) expect(attrs, href).toContain('rel="noopener noreferrer"');
+    }
   });
 
   test("ends with a link back to the post list", () => {

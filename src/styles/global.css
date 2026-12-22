@@ -922,11 +922,17 @@ a:hover {
 }
 
 .post__body h2 {
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 700;
   color: var(--text-heading);
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
+}
+
+/* Catppuccin colors H2 headings peach. */
+.post__body h2::before {
+  content: "## " / "";
+  color: var(--diagram-host);
 }
 
 .post__body ul {
@@ -957,7 +963,7 @@ a:hover {
 
 .post__body strong {
   color: var(--text-heading);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .post__body code {
@@ -966,6 +972,21 @@ a:hover {
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
   font-size: 0.82rem;
+}
+
+/* Inline code padding only pads the first line. */
+.post__body pre {
+  padding: 0.9rem 1rem;
+  tab-size: 2;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.post__body pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
 }
 
 .post__body a {
