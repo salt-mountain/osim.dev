@@ -342,6 +342,7 @@ describe.each(allPages)("page %s", (path, page) => {
       .join("\n");
     // An @import left in the output means the fontsource packages weren't bundled.
     expect(css).not.toMatch(/@import\b/);
+    expect(css).toMatch(/\.post__body pre code\{[^}]*padding:0[;}]/);
     for (const selector of [".terminal-window", ".powerline", ".footer"]) {
       expect(css, selector).toContain(selector);
     }

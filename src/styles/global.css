@@ -974,6 +974,21 @@ a:hover {
   font-size: 0.82rem;
 }
 
+/* Inline code padding only pads the first line. */
+.post__body pre {
+  padding: 0.9rem 1rem;
+  tab-size: 2;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.post__body pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
 .post__body a {
   color: var(--link-color);
   text-decoration: underline;
