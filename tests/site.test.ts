@@ -526,6 +526,12 @@ describe.each(postSlugs)("blog post %s", (slug) => {
   const linkedin = fm.match(/^linkedin:\s*["']?([^"'\n]+?)["']?\s*$/m)?.[1];
   const hasHero = /^hero:/m.test(fm);
 
+  // LinkedIn's Post Inspector warns below 100.
+  test("has a description of at least 100 characters", () => {
+    const description = fm.match(/^description:\s*["']?(.+?)["']?\s*$/m)?.[1];
+    expect(description?.length ?? 0).toBeGreaterThanOrEqual(100);
+  });
+
   test("links to LinkedIn only when frontmatter sets a url", () => {
     if (linkedin) {
       expect(html).toContain("Discuss on LinkedIn");

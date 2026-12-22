@@ -2,7 +2,7 @@
 title: "Reclaiming My Feed"
 date: 2026-11-06T09:00:00-07:00
 linkedin: "https://www.linkedin.com/posts/goranosim_ive-been-stuck-in-the-doomscroll-lately-share-7524207623873904640-la3v/"
-description: "Why and how I self-host an RSS aggregator to get away from algorithmic feeds."
+description: "Why and how I self-host an RSS aggregator to get away from algorithmic feeds, and read everything in one place."
 hero:
   src: "./diagrams/saltrss-hero.svg"
   alt: "Tangled feeds from a blog, news sites, release notes, a friend's site and a podcast go into FreshRSS and come out as one tidy list, newest first, until I'm all caught up."
