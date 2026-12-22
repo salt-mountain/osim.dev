@@ -2,6 +2,7 @@
 title: "One Network for Everything I Own"
 date: 2026-12-22T09:00:00-05:00
 description: "How I replaced port forwarding with one private network across machines in different states, and what I checked along the way."
+linkedin: "https://www.linkedin.com/posts/goranosim_tailscale-homelab-wireguard-share-7540998886065369088-wJUM/"
 hero:
   src: "/images/blog/one-network-hero.webp"
   video: "/images/blog/one-network-hero.mp4"
