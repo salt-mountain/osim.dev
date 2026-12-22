@@ -72,6 +72,18 @@ const heroInline =
         ) : (
           post.data.hero && (
             <figure class="post__hero">
+              {post.data.hero.video && (
+                <video
+                  class="post__hero-video"
+                  src={post.data.hero.video}
+                  poster={post.data.hero.src}
+                  aria-label={post.data.hero.alt}
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                />
+              )}
               <img src={post.data.hero.src} alt={post.data.hero.alt} />
             </figure>
           )

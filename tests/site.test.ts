@@ -14,6 +14,7 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative } from "node:path";
+import { heroSchema } from "../src/lib/post-hero";
 
 const ROOT = join(import.meta.dir, "..");
 const DIST = join(ROOT, "dist");
@@ -501,6 +502,18 @@ describe("blog", () => {
   });
 });
 
+describe("hero schema", () => {
+  test("allows a video only with a raster still", () => {
+    const hero = { alt: "A hero image", video: "/a.mp4" };
+    expect(heroSchema.safeParse({ ...hero, src: "/a.webp" }).success).toBe(
+      true,
+    );
+    expect(heroSchema.safeParse({ ...hero, src: "./a.svg" }).success).toBe(
+      false,
+    );
+  });
+});
+
 describe.each(postSlugs)("blog post %s", (slug) => {
   const mdFile = [".md", ".mdx"]
     .map((ext) => join(ROOT, "src/content/blog", `${slug}${ext}`))
@@ -532,6 +545,25 @@ describe.each(postSlugs)("blog post %s", (slug) => {
       /<figure class="diagram post__hero">\s*<svg aria-label="[^"]{10,}"/,
     );
     expect(html).not.toContain(`<img src="${src}"`);
+  });
+
+  test("loops a hero video, with its still as fallback", () => {
+    const video = fm.match(/^hero:[\s\S]*?^\s+video:\s*["']?([^"'\n]+)/m)?.[1];
+    if (!video) return;
+    const tag = html.match(/<video [^>]*>/)?.[0] ?? "";
+    for (const attr of [
+      `src="${video}"`,
+      "autoplay",
+      "muted",
+      "loop",
+      "playsinline",
+    ]) {
+      expect(tag).toContain(attr);
+    }
+    expect(html).toMatch(
+      /<video [^>]*><\/video>\s*<img src="[^"]+" alt="[^"]{10,}"/,
+    );
+    expect(existsSync(join(ROOT, "public", video))).toBe(true);
   });
 
   test("ends with a link back to the post list", () => {
