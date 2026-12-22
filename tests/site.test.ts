@@ -566,6 +566,19 @@ describe.each(postSlugs)("blog post %s", (slug) => {
     expect(existsSync(join(ROOT, "public", video))).toBe(true);
   });
 
+  test("opens other sites in a new tab, and this one in place", () => {
+    const body = html.match(
+      /<article class="post__body">[\s\S]*?<\/article>/,
+    )![0];
+    const links = [...body.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
+    for (const [, href, attrs] of links) {
+      const external =
+        /^https?:\/\//.test(href) && new URL(href).host !== SITE.host;
+      expect(attrs.includes('target="_blank"'), href).toBe(external);
+      if (external) expect(attrs, href).toContain('rel="noopener noreferrer"');
+    }
+  });
+
   test("ends with a link back to the post list", () => {
     expect(html).toMatch(
       /<a href="\/blog" class="post__back-link">\s*cd ~\/blog\s*<\/a>/,
