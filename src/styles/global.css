@@ -1002,12 +1002,25 @@ a:hover {
 .diagram.post__hero {
   margin: 0 0 1.75rem;
 }
-.post__hero img {
+.post__hero img,
+.post__hero video {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--border);
   border-radius: 4px;
+}
+
+.post__hero-video + img {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .post__hero-video {
+    display: none;
+  }
+  .post__hero-video + img {
+    display: block;
+  }
 }
 
 .post__linkedin {
