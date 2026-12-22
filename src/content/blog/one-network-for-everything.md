@@ -1,7 +1,7 @@
 ---
 title: "One Network for Everything I Own"
 date: 2026-12-23T09:00:00-05:00
-description: "How I created a mesh of machines in different states, and what I checked along the way."
+description: "How I replaced port forwarding with one private network across machines in different states, and what I checked along the way."
 hero:
   src: "/images/blog/one-network-hero.webp"
   video: "/images/blog/one-network-hero.mp4"
